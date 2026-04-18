@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Produit - Miftah Saada</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>Miftah Saada</h1></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Boutique</a></li>
+                <li class="cart-icon"><a href="cart.html">🛒 <span class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div style="display: flex; gap: 3rem; margin-top: 2rem; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 300px;">
+                <div style="width: 100%; height: 400px; background: #ddd; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    Image du Produit
+                </div>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <h2 id="product-name" style="font-size: 2.5rem; margin-bottom: 1rem;">Nom du Produit</h2>
+                <p class="price" id="product-price" style="font-size: 1.8rem;">0.00 MAD</p>
+                <div style="margin: 2rem 0;">
+                    <h3>Description</h3>
+                    <p id="product-description">Description détaillée du produit apparaîtra ici. Qualité garantie par Miftah Saada.</p>
+                </div>
+                <div class="form-group">
+                    <label>Quantité</label>
+                    <input type="number" id="product-qty" value="1" min="1" style="width: 80px;">
+                </div>
+                <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="handleAddToCart()">Ajouter au Panier</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        function handleAddToCart() {
+            const name = document.getElementById('product-name').textContent;
+            const price = parseFloat(document.getElementById('product-price').textContent.replace(' MAD', ''));
+            const qty = parseInt(document.getElementById('product-qty').value);
+            addToCart({ id: Date.now(), name, price, quantity: qty });
+        }
+    </script>
+</body>
+</html>

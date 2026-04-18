@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Panier - Miftah Saada</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>Miftah Saada</h1></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Boutique</a></li>
+                <li class="cart-icon"><a href="cart.html">🛒 <span class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>Votre Panier</h2>
+        <div id="cart-items" style="margin-top: 2rem;">
+            <!-- Cart items will be listed here -->
+        </div>
+        
+        <div style="margin-top: 2rem; border-top: 2px solid #ddd; padding-top: 1rem; text-align: right;">
+            <h3>Total: <span id="cart-total">0.00 MAD</span></h3>
+            <a href="checkout.html" class="btn" style="margin-top: 1rem;">Passer à la caisse</a>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', displayCart);
+
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p>Votre panier est vide.</p>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Quantité</th>
+                            <th>Sous-total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${cart.map(item => {
+                            const subtotal = item.price * item.quantity;
+                            total += subtotal;
+                            return `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.price} MAD</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${subtotal} MAD</td>
+                                    <td><button onclick="removeItem(${item.id})" class="btn" style="background: #e74c3c; padding: 5px 10px;">Supprimer</button></td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            totalEl.textContent = total.toFixed(2) + ' MAD';
+        }
+
+        function removeItem(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+            updateCartCount();
+        }
+    </script>
+</body>
+</html>

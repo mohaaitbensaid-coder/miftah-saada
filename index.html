@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miftah Saada - Boutique de Téléphones & Accessoires</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Miftah Saada</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Boutique</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Connexion</a></li>
+                <li class="cart-icon">
+                    <a href="cart.html">🛒 <span class="cart-count">0</span></a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Bienvenue chez Miftah Saada</h2>
+            <p>Les meilleurs téléphones et accessoires aux meilleurs prix au Maroc.</p>
+            <a href="shop.html" class="btn" style="margin-top: 20px;">Acheter maintenant</a>
+        </section>
+
+        <section class="container">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Produits Vedettes</h2>
+            <div id="featured-products" class="products-grid">
+                <!-- Products will be loaded here via JS -->
+                <div class="product-card">
+                    <div style="height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center;">Image Produit</div>
+                    <div class="product-info">
+                        <h3>iPhone 15 Pro</h3>
+                        <p class="price">12,500.00 MAD</p>
+                        <a href="product.html?id=1" class="btn">Voir Détails</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div style="height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center;">Image Produit</div>
+                    <div class="product-info">
+                        <h3>Samsung S24 Ultra</h3>
+                        <p class="price">11,900.00 MAD</p>
+                        <a href="product.html?id=2" class="btn">Voir Détails</a>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div style="height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center;">Image Produit</div>
+                    <div class="product-info">
+                        <h3>AirPods Pro 2</h3>
+                        <p class="price">2,400.00 MAD</p>
+                        <a href="product.html?id=3" class="btn">Voir Détails</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Miftah Saada. Tous droits réservés.</p>
+    </footer>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Database Seeder - Miftah Saada</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Miftah Saada Database Seeder</h1>
+        <p>Utilisez cette page pour initialiser votre base de données Supabase avec des produits de test.</p>
+        
+        <div class="form-container" style="max-width: 600px;">
+            <h3>Instructions</h3>
+            <ol>
+                <li>Configurez vos clés dans <code>js/supabase.js</code></li>
+                <li>Créez une table nommée <code>products</code> dans Supabase</li>
+                <li>Cliquez sur le bouton ci-dessous</li>
+            </ol>
+            <button id="seed-btn" class="btn" style="width: 100%; margin-top: 2rem;">Lancer le Seeding</button>
+            <div id="status" style="margin-top: 1rem; padding: 1rem; border-radius: 4px;"></div>
+        </div>
+    </div>
+
+    <script src="js/supabase.js"></script>
+    <script>
+        const products = [
+            { name: 'iPhone 15 Pro', price: 12500, category: 'phones', description: 'Le dernier iPhone avec puce A17 Pro.' },
+            { name: 'Samsung S24 Ultra', price: 11900, category: 'phones', description: 'L\'expérience ultime Android avec IA.' },
+            { name: 'AirPods Pro 2', price: 2400, category: 'accessories', description: 'Réduction de bruit active améliorée.' },
+            { name: 'Coque Silicone iPhone', price: 250, category: 'accessories', description: 'Protection élégante et durable.' },
+            { name: 'Chargeur Rapide 20W', price: 300, category: 'accessories', description: 'Chargez votre téléphone en un temps record.' }
+        ];
+
+        document.getElementById('seed-btn').onclick = async () => {
+            const status = document.getElementById('status');
+            status.textContent = 'Initialisation...';
+            status.style.background = '#eee';
+
+            try {
+                const sb = initSupabase();
+                const { data, error } = await sb.from('products').insert(products);
+                
+                if (error) throw error;
+                
+                status.textContent = 'Succès ! 5 produits ont été ajoutés.';
+                status.style.background = '#d4edda';
+            } catch (err) {
+                status.textContent = 'Erreur: ' + err.message + '. Vérifiez votre config Supabase.';
+                status.style.background = '#f8d7da';
+            }
+        };
+    </script>
+</body>
+</html>

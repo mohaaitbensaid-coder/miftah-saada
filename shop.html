@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - Miftah Saada</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Miftah Saada</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="shop.html">Boutique</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Connexion</a></li>
+                <li class="cart-icon">
+                    <a href="cart.html">🛒 <span class="cart-count">0</span></a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2 style="margin-bottom: 2rem;">Notre Boutique</h2>
+        
+        <div style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+            <select id="category-filter" style="padding: 10px; border-radius: 5px;">
+                <option value="all">Toutes les catégories</option>
+                <option value="phones">Téléphones</option>
+                <option value="accessories">Accessoires</option>
+            </select>
+            <input type="text" id="search-input" placeholder="Rechercher un produit..." style="padding: 10px; border-radius: 5px; flex-grow: 1; border: 1px solid #ddd;">
+        </div>
+
+        <div id="shop-products" class="products-grid">
+            <!-- Full product list will be loaded here -->
+            <!-- Placeholder for now -->
+            <div class="product-card">
+                <div style="height: 200px; background: #ddd; display: flex; align-items: center; justify-content: center;">Image Produit</div>
+                <div class="product-info">
+                    <h3>iPhone 15 Pro</h3>
+                    <p class="price">12,500.00 MAD</p>
+                    <button class="btn" onclick="addToCart({id: 1, name: 'iPhone 15 Pro', price: 12500})">Ajouter au panier</button>
+                </div>
+            </div>
+            <!-- Repeat for other products -->
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Miftah Saada. Tous droits réservés.</p>
+    </footer>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

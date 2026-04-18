@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paiement - Miftah Saada</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo"><h1>Miftah Saada</h1></div>
+    </header>
+
+    <main class="container">
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+            <div style="flex: 2; min-width: 300px;">
+                <h2>Informations de Livraison</h2>
+                <form id="checkout-form" class="form-container" style="max-width: 100%; margin: 1rem 0;">
+                    <div class="form-group">
+                        <label>Nom complet</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Adresse</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ville</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" required>
+                    </div>
+                    
+                    <h2 style="margin-top: 2rem;">Paiement</h2>
+                    <p>Nous acceptons Stripe pour des transactions sécurisées.</p>
+                    <div id="stripe-element" style="padding: 1rem; border: 1px solid #ddd; margin-top: 1rem;">
+                        <!-- Stripe Card Element Placeholder -->
+                        [Intégration Stripe ici]
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 2rem;">Payer Maintenant</button>
+                </form>
+            </div>
+            
+            <div style="flex: 1; min-width: 250px; background: white; padding: 1.5rem; border-radius: 8px; height: fit-content; box-shadow: var(--shadow);">
+                <h2>Résumé</h2>
+                <div id="order-summary" style="margin: 1rem 0;">
+                    <!-- Summary via JS -->
+                </div>
+                <hr>
+                <h3 style="margin-top: 1rem;">Total: <span id="summary-total">0.00 MAD</span></h3>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const summary = document.getElementById('order-summary');
+            const totalEl = document.getElementById('summary-total');
+            let total = 0;
+
+            summary.innerHTML = cart.map(item => {
+                total += item.price * item.quantity;
+                return `<p>${item.name} x ${item.quantity} <span>${item.price * item.quantity} MAD</span></p>`;
+            }).join('');
+            
+            totalEl.textContent = total.toFixed(2) + ' MAD';
+        });
+    </script>
+</body>
+</html>
